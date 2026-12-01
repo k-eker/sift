@@ -1,0 +1,193 @@
+/* Sift design tokens. Shared by the popup, the dashboard and the LinkedIn overlay.
+   Light is the default; dark follows prefers-color-scheme unless data-theme forces one.
+   `:host` lets the same tokens apply inside the overlay's Shadow DOM. */
+
+:root,
+:host {
+  color-scheme: light;
+
+  /* Type */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-brand: Futura, "Futura PT", "Avenir Next", "Century Gothic", -apple-system, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs: 13px;
+  --fs-m: 14px;
+  --fs-l: 16px;
+  --fs-xl: 20px;
+  --fs-xxl: 28px;
+  --fs-hero: 44px;
+  --lh: 1.45;
+
+  /* Space and shape */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --r-s: 6px;
+  --r: 10px;
+  --r-l: 14px;
+  --r-pill: 999px;
+
+  /* Surfaces */
+  --bg: #f5f6f9;
+  --surface: #ffffff;
+  --surface-2: #f2f4f8;
+  --surface-3: #e6e9f0;
+  --border: #e1e4eb;
+  --border-strong: #c8cdd8;
+  --overlay-scrim: rgba(15, 18, 28, 0.32);
+
+  /* Ink */
+  --text: #151922;
+  --text-2: #464e5f;
+  --text-3: #646c7e;
+  --text-inverse: #ffffff;
+
+  /* Brand: an indigo-leaning blue, kept clear of LinkedIn's cyan-blue */
+  --accent: #3451d1;
+  --accent-hover: #2940b5;
+  --accent-soft: #ebeeff;
+  --accent-soft-2: #d8deff;
+  --accent-text: #2d47c4;
+  --on-accent: #ffffff;
+  --brand-a: #2563eb;
+  --brand-b: #4338ca;
+  --brand-c: #38bdf8;
+
+  /* Status tones (always paired with a word or icon) */
+  --good: #16784a;
+  --good-soft: #e2f3e9;
+  --on-good: #ffffff;
+  --warn: #9a5b05;
+  --warn-soft: #fcf0d9;
+  --bad: #bf2d20;
+  --bad-soft: #fde7e4;
+  --bad-strong: #b42318;
+  --on-bad: #ffffff;
+  --info: #0f7383;
+  --info-soft: #dff2f4;
+  --violet: #6d3fc9;
+  --violet-soft: #efe8fc;
+  --neutral: #646c7e;
+  --neutral-soft: #eef0f4;
+
+  /* Verdicts */
+  --v-strong: var(--good);
+  --v-strong-soft: var(--good-soft);
+  --v-good: var(--accent);
+  --v-good-soft: var(--accent-soft);
+  --v-stretch: var(--warn);
+  --v-stretch-soft: var(--warn-soft);
+  --v-skip: var(--neutral);
+  --v-skip-soft: var(--neutral-soft);
+
+  /* Meters */
+  --meter-track: #e4e8f2;
+  --meter-fill: #3451d1;
+
+  /* Depth and focus */
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.07);
+  --shadow-2: 0 10px 30px rgba(16, 24, 40, 0.12), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --shadow-3: 0 24px 60px rgba(16, 24, 40, 0.22), 0 4px 12px rgba(16, 24, 40, 0.08);
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  :host(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #0e1117;
+    --surface: #161a22;
+    --surface-2: #1c212b;
+    --surface-3: #262c38;
+    --border: #262c37;
+    --border-strong: #363d4b;
+    --overlay-scrim: rgba(0, 0, 0, 0.55);
+    --text: #e9ecf3;
+    --text-2: #b6bdcb;
+    --text-3: #8f98aa;
+    --text-inverse: #0e1117;
+    --accent: #8b9dff;
+    --accent-hover: #a2b1ff;
+    --accent-soft: #1f2645;
+    --accent-soft-2: #2b3563;
+    --accent-text: #a6b3ff;
+    --on-accent: #0b0f24;
+    --good: #5ccf95;
+    --good-soft: #14291f;
+    --on-good: #07140d;
+    --warn: #f0b35c;
+    --warn-soft: #2e2413;
+    --bad: #ff7b6b;
+    --bad-soft: #351816;
+    --bad-strong: #d9392b;
+    --on-bad: #ffffff;
+    --info: #5cc7d6;
+    --info-soft: #11272b;
+    --violet: #b99bff;
+    --violet-soft: #251d3d;
+    --neutral: #9aa2b3;
+    --neutral-soft: #222731;
+    --meter-track: #262d3b;
+    --meter-fill: #8b9dff;
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+:root[data-theme="dark"],
+:host([data-theme="dark"]) {
+  color-scheme: dark;
+  --bg: #0e1117;
+  --surface: #161a22;
+  --surface-2: #1c212b;
+  --surface-3: #262c38;
+  --border: #262c37;
+  --border-strong: #363d4b;
+  --overlay-scrim: rgba(0, 0, 0, 0.55);
+  --text: #e9ecf3;
+  --text-2: #b6bdcb;
+  --text-3: #8f98aa;
+  --text-inverse: #0e1117;
+  --accent: #8b9dff;
+  --accent-hover: #a2b1ff;
+  --accent-soft: #1f2645;
+  --accent-soft-2: #2b3563;
+  --accent-text: #a6b3ff;
+  --on-accent: #0b0f24;
+  --good: #5ccf95;
+  --good-soft: #14291f;
+  --on-good: #07140d;
+  --warn: #f0b35c;
+  --warn-soft: #2e2413;
+  --bad: #ff7b6b;
+  --bad-soft: #351816;
+  --bad-strong: #d9392b;
+  --on-bad: #ffffff;
+  --info: #5cc7d6;
+  --info-soft: #11272b;
+  --violet: #b99bff;
+  --violet-soft: #251d3d;
+  --neutral: #9aa2b3;
+  --neutral-soft: #222731;
+  --meter-track: #262d3b;
+  --meter-fill: #8b9dff;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 24px 60px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :host {
+    --ease: linear;
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs | LinkedIn (test fixture)</title>
+<!-- A stand-in for LinkedIn's job search page, using the class names and structure LinkedIn
+     used in 2024–2026. Served at https://www.linkedin.com/jobs/search/ by dev/e2e.js. -->
+<style>
+  body { font: 14px/1.4 -apple-system, system-ui, sans-serif; margin: 0; background: #f4f2ee; color: #1d1d1d; }
+  header { height: 52px; background: #fff; border-bottom: 1px solid #ddd; }
+  .scaffold-layout__inner { display: grid; grid-template-columns: 420px 1fr; gap: 16px; max-width: 1180px; margin: 16px auto; }
+  .scaffold-layout__list, .scaffold-layout__detail { background: #fff; border-radius: 8px; border: 1px solid #ddd; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li.jobs-search-results__list-item { border-bottom: 1px solid #eee; padding: 12px 16px; cursor: pointer; }
+  li.active { background: #edf3f8; }
+  .artdeco-entity-lockup__title a { color: #0a66c2; font-weight: 600; text-decoration: none; }
+  .artdeco-entity-lockup__subtitle, .artdeco-entity-lockup__caption { color: #444; }
+  .job-card-container__footer-wrapper { display: flex; gap: 8px; color: #666; font-size: 12px; margin-top: 4px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .jobs-search__job-details--container { padding: 24px; }
+  h1 { font-size: 24px; margin: 8px 0; }
+  .jobs-apply-button { background: #0a66c2; color: #fff; border: 0; border-radius: 20px; padding: 8px 18px; font-weight: 600; }
+  .artdeco-inline-feedback--success { color: #057642; margin-top: 8px; }
+  .job-details-preferences-and-skills { display: flex; gap: 8px; margin: 8px 0; }
+  .job-details-preferences-and-skills span { background: #eef3e8; padding: 4px 8px; border-radius: 4px; }
+  .artdeco-modal { position: fixed; inset: 20% 30%; background: #fff; border: 1px solid #999; padding: 24px; }
+</style>
+</head>
+<body>
+<header></header>
+<div class="scaffold-layout__inner">
+  <div class="scaffold-layout__list"><ul id="list"></ul></div>
+  <div class="scaffold-layout__detail"><div class="jobs-search__job-details--container" id="detail"></div></div>
+</div>
+<script src="/__fixture/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* A rough, generic job-site mock so the Sift overlay can be reviewed outside LinkedIn.
+   Deliberately plain: grey placeholders, no real branding. */
+:root {
+  --m-bg: #f4f2ee;
+  --m-card: #ffffff;
+  --m-border: #e0dfdc;
+  --m-text: #1f1f1f;
+  --m-text-2: #5e5e5e;
+  --m-link: #0b5cad;
+  --m-btn: #0b5cad;
+  --m-sel: #e8f0f9;
+  --m-nav: #ffffff;
+  --m-chip: #eeeceb;
+}
+body.dark {
+  --m-bg: #1b1f23;
+  --m-card: #1d2226;
+  --m-border: #38434f;
+  --m-text: #e7e9ea;
+  --m-text-2: #a9b0b6;
+  --m-link: #71b7fb;
+  --m-btn: #71b7fb;
+  --m-sel: #26323e;
+  --m-nav: #1d2226;
+  --m-chip: #2c343c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--m-bg);
+  color: var(--m-text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+.devbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px;
+  background: #23262d;
+  color: #d9dde5;
+  font-size: 12px;
+}
+.devbar code {
+  color: #fff;
+}
+.devbar-spacer {
+  flex: 1;
+}
+.devbar select {
+  margin-left: 4px;
+  font-size: 12px;
+}
+.nav {
+  background: var(--m-nav);
+  border-bottom: 1px solid var(--m-border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 1128px;
+  height: 52px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.nav-logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+  background: #6b7280;
+  color: #fff;
+  font-weight: 700;
+}
+.nav-search {
+  width: 280px;
+  height: 34px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--m-chip);
+  color: var(--m-text-2);
+}
+.nav-spacer {
+  flex: 1;
+}
+.nav-item {
+  padding: 0 10px;
+  color: var(--m-text-2);
+  font-size: 12px;
+}
+.nav-item.is-on {
+  color: var(--m-text);
+  box-shadow: inset 0 -2px 0 var(--m-text);
+  line-height: 50px;
+}
+.page {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 0;
+  max-width: 1128px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+.list,
+.detail,
+.myjobs {
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+}
+.list {
+  border-radius: 8px 0 0 8px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+.detail {
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+  padding: 24px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+.list-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--m-border);
+  background: #0b5cad;
+  color: #fff;
+}
+body.dark .list-head {
+  background: #2a3846;
+}
+.list-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.list-head p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.card {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--m-border);
+  cursor: pointer;
+}
+.card.is-sel {
+  background: var(--m-sel);
+  box-shadow: inset 2px 0 0 var(--m-link);
+}
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+}
+.card-body {
+  min-width: 0;
+  flex: 1;
+}
+.card-title {
+  color: var(--m-link);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.card-co,
+.card-loc {
+  font-size: 13px;
+}
+.card-loc {
+  color: var(--m-text-2);
+}
+.card-foot {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--m-text-2);
+}
+.card-foot .green {
+  color: #057642;
+  font-weight: 600;
+}
+body.dark .card-foot .green {
+  color: #6ccf9b;
+}
+.d-co {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.d-co .logo {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+.d-title {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.d-meta {
+  color: var(--m-text-2);
+  font-size: 14px;
+}
+.d-chips {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.d-chip {
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--m-chip);
+  font-size: 13px;
+  font-weight: 600;
+}
+.d-apply {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+.m-btn {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 20px;
+  border: 1px solid var(--m-btn);
+  background: transparent;
+  color: var(--m-btn);
+  font: 600 16px/1 inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.m-btn.solid {
+  background: var(--m-btn);
+  color: #fff;
+}
+body.dark .m-btn.solid {
+  color: #1b1f23;
+}
+.d-about h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.d-about p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.page-applied {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+.myjobs {
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.myjobs h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tabs span {
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--m-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-text-2);
+}
+.tabs .is-on {
+  background: #057642;
+  border-color: #057642;
+  color: #fff;
+}
+.cards.flat .card {
+  padding: 12px 0;
+  cursor: default;
+}
+.state-label {
+  margin: 14px 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--m-text-2);
+}

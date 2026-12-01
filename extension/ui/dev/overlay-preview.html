@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sift overlay preview</title>
+<link rel="stylesheet" href="overlay-preview.css">
+</head>
+<body>
+  <div class="devbar" role="region" aria-label="Preview controls">
+    <strong>Overlay preview</strong>
+    <span>Mock job site, not the real one. Pieces rendered by <code>ui/overlay.js</code>.</span>
+    <span class="devbar-spacer"></span>
+    <label>Page <select id="pv-page"><option value="search">Job search</option><option value="applied">My jobs → Applied</option></select></label>
+    <label>Theme <select id="pv-theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <span class="nav-logo" aria-hidden="true">jb</span>
+      <span class="nav-search">Search jobs</span>
+      <span class="nav-spacer"></span>
+      <span class="nav-item">Home</span><span class="nav-item">Network</span><span class="nav-item is-on">Jobs</span><span class="nav-item">Messages</span><span class="nav-item">Me</span>
+    </div>
+  </header>
+
+  <main id="page-search" class="page">
+    <section class="list" aria-label="Job results">
+      <div class="list-head">
+        <h2>Lead software engineer</h2>
+        <p>London, England, United Kingdom · <span id="pv-count"></span></p>
+      </div>
+      <ul id="pv-list" class="cards"></ul>
+    </section>
+    <section class="detail" id="pv-detail" aria-label="Job detail"></section>
+  </main>
+
+  <main id="page-applied" class="page page-applied" hidden>
+    <section class="myjobs">
+      <h2>My jobs</h2>
+      <div class="tabs"><span>Saved</span><span>In progress</span><span class="is-on">Applied</span><span>Archived</span></div>
+      <div id="pv-import"></div>
+      <ul id="pv-applied" class="cards flat"></ul>
+    </section>
+  </main>
+
+  <script src="../../lib/ns.js"></script>
+  <script src="../../lib/text.js"></script>
+  <script src="../../lib/profile.js"></script>
+  <script src="../../lib/salary.js"></script>
+  <script src="../../lib/places.js"></script>
+  <script src="../../lib/score.js"></script>
+  <script src="../../lib/store.js"></script>
+  <script src="../common.js"></script>
+  <script src="../overlay.js"></script>
+  <script src="overlay-preview.js"></script>
+</body>
+</html>

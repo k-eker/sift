@@ -1,0 +1,17 @@
+{
+  "name": "sift-job-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension for job hunting on LinkedIn: never apply to the same role twice, and rank every job by pay, fit, distance, level and odds.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node extension/dev/score-test.js && node extension/dev/e2e.js",
+    "test:score": "node extension/dev/score-test.js",
+    "test:e2e": "node extension/dev/e2e.js",
+    "screenshots": "node extension/dev/screenshots.js docs/screenshots",
+    "zip": "cd extension && zip -qr \"../sift-$npm_package_version.zip\" . -x 'dev/*' 'ui/dev/*' '*.DS_Store' && echo \"sift-$npm_package_version.zip\""
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

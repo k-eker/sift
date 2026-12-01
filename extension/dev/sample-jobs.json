@@ -1,0 +1,156 @@
+[
+  {
+    "id": "li:4100000001", "source": "linkedin", "sourceId": "4100000001",
+    "url": "https://www.linkedin.com/jobs/view/4100000001/",
+    "title": "Lead Software Engineer, Real-Time 3D", "company": "Parallax XR",
+    "location": "London, England, United Kingdom", "workplace": "hybrid", "employmentType": "full-time",
+    "salary": { "min": 110000, "max": 130000, "currency": "GBP", "period": "year", "text": "£110K/yr - £130K/yr" },
+    "postedAt": "2026-11-22T09:00:00.000Z", "applicants": 18, "easyApply": false, "reposted": false,
+    "description": "We are hiring a Lead Software Engineer to own our real-time 3D product. You will lead a team of 4 engineers. Our stack is TypeScript, React, Three.js and WebGL on the front end and Node.js on AWS. Experience with Unity or C# is a big plus. Hybrid, 2 days a week in our London office. Equity and bonus.",
+    "status": "new"
+  },
+  {
+    "id": "li:4100000002", "source": "linkedin", "sourceId": "4100000002",
+    "url": "https://www.linkedin.com/jobs/view/4100000002/",
+    "title": "Senior Full Stack Engineer", "company": "Tiller Finance",
+    "location": "United Kingdom", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 95000, "max": 115000, "currency": "GBP", "period": "year", "text": "£95K/yr - £115K/yr" },
+    "postedAt": "2026-11-18T09:00:00.000Z", "applicants": 142, "easyApply": true, "reposted": false,
+    "description": "Senior Full Stack Engineer, fully remote in the UK. TypeScript, React, Node.js, PostgreSQL, AWS, Terraform and Kubernetes. Fintech experience preferred.",
+    "status": "applied", "appliedAt": "2026-11-19T14:10:00.000Z", "appliedVia": "easy-apply"
+  },
+  {
+    "id": "li:4100000003", "source": "linkedin", "sourceId": "4100000003",
+    "url": "https://www.linkedin.com/jobs/view/4100000003/",
+    "title": "Senior Unity Developer", "company": "Halcyon Games",
+    "location": "Manchester, England, United Kingdom", "workplace": "hybrid", "employmentType": "full-time",
+    "salary": { "min": 70000, "max": 80000, "currency": "GBP", "period": "year", "text": "£70K/yr - £80K/yr" },
+    "postedAt": "2026-11-12T09:00:00.000Z", "applicants": 61, "easyApply": true, "reposted": false,
+    "description": "Senior Unity Developer for a mobile puzzle game with 20M players. C#, Unity, editor tooling, performance profiling. 3 days a week in our Manchester studio.",
+    "status": "interview", "appliedAt": "2026-11-13T10:00:00.000Z", "appliedVia": "easy-apply",
+    "history": [
+      { "at": "2026-11-13T10:00:00.000Z", "status": "applied", "note": "" },
+      { "at": "2026-11-17T09:30:00.000Z", "status": "screening", "note": "Recruiter call booked" },
+      { "at": "2026-11-21T15:00:00.000Z", "status": "interview", "note": "Tech interview Thu 2pm" }
+    ]
+  },
+  {
+    "id": "li:4100000004", "source": "linkedin", "sourceId": "4100000004",
+    "url": "https://www.linkedin.com/jobs/view/4100000004/",
+    "title": "Staff Engineer - Graphics Platform", "company": "Lumen Robotics",
+    "location": "Cambridge, England, United Kingdom", "workplace": "onsite", "employmentType": "full-time",
+    "salary": null,
+    "postedAt": "2026-11-23T09:00:00.000Z", "applicants": 9, "easyApply": false, "reposted": false,
+    "description": "Staff Engineer for our graphics platform. C++, Vulkan, Rust and Python. 5 days a week on site in Cambridge.",
+    "status": "new"
+  },
+  {
+    "id": "li:4100000005", "source": "linkedin", "sourceId": "4100000005",
+    "url": "https://www.linkedin.com/jobs/view/4100000005/",
+    "title": "Senior Software Engineer (Contract)", "company": "Harbour Search Recruitment",
+    "location": "London Area, United Kingdom", "workplace": "remote", "employmentType": "contract",
+    "salary": { "min": 550, "max": 650, "currency": "GBP", "period": "day", "text": "£550/day - £650/day" },
+    "postedAt": "2026-11-21T09:00:00.000Z", "applicants": 230, "easyApply": true, "reposted": true,
+    "description": "Our client, a leading retailer, needs a Senior Software Engineer on a 6 month contract outside IR35. TypeScript, React, Node.js, AWS.",
+    "status": "new"
+  },
+  {
+    "id": "li:4100000006", "source": "linkedin", "sourceId": "4100000006",
+    "url": "https://www.linkedin.com/jobs/view/4100000006/",
+    "title": "Engineering Lead - AI Products", "company": "Brightloop",
+    "location": "United Kingdom", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 120000, "max": 140000, "currency": "GBP", "period": "year", "text": "£120K/yr - £140K/yr" },
+    "postedAt": "2026-11-20T09:00:00.000Z", "applicants": 88, "easyApply": false, "reposted": false,
+    "description": "Engineering Lead for our AI products team. TypeScript, Node.js, AWS Bedrock, LLMs, RAG and agents. Lead 5 engineers. Python is a plus.",
+    "status": "saved"
+  },
+  {
+    "id": "li:4100000007", "source": "linkedin", "sourceId": "4100000007",
+    "url": "https://www.linkedin.com/jobs/view/4100000007/",
+    "title": "Senior Full-Stack Engineer", "company": "Tiller Finance",
+    "location": "United Kingdom", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 95000, "max": 115000, "currency": "GBP", "period": "year", "text": "£95K/yr - £115K/yr" },
+    "postedAt": "2026-11-24T08:00:00.000Z", "applicants": 4, "easyApply": true, "reposted": true,
+    "description": "Senior Full Stack Engineer, fully remote in the UK. TypeScript, React, Node.js, PostgreSQL, AWS, Terraform and Kubernetes. Fintech experience preferred.",
+    "status": "new"
+  },
+  {
+    "id": "li:4100000008", "source": "linkedin", "sourceId": "4100000008",
+    "url": "https://www.linkedin.com/jobs/view/4100000008/",
+    "title": "Software Engineer", "company": "Quarry Health",
+    "location": "Leeds, England, United Kingdom", "workplace": "hybrid", "employmentType": "full-time",
+    "salary": { "min": 45000, "max": 55000, "currency": "GBP", "period": "year", "text": "£45K/yr - £55K/yr" },
+    "postedAt": "2026-10-30T09:00:00.000Z", "applicants": 310, "easyApply": true, "reposted": false,
+    "description": "Software Engineer, Java and Spring Boot, 3 days a week in Leeds.",
+    "status": "skipped"
+  },
+  {
+    "id": "li:4100000009", "source": "linkedin", "sourceId": "4100000009",
+    "url": "https://www.linkedin.com/jobs/view/4100000009/",
+    "title": "Principal Engineer, Web 3D", "company": "Orbital Commerce",
+    "location": "London, England, United Kingdom", "workplace": "hybrid", "employmentType": "full-time",
+    "salary": null,
+    "postedAt": "2026-11-15T09:00:00.000Z", "applicants": 37, "easyApply": false, "reposted": false,
+    "description": "Principal Engineer to lead our 3D product configurator. Three.js, WebGL, TypeScript, Vue.js, Node.js, AWS. Hybrid, 1 day a week in London.",
+    "status": "applied", "appliedAt": "2026-11-06T11:00:00.000Z", "appliedVia": "external",
+    "followUpAt": "2026-11-13T11:00:00.000Z"
+  },
+  {
+    "id": "li:4100000010", "source": "linkedin", "sourceId": "4100000010",
+    "url": "https://www.linkedin.com/jobs/view/4100000010/",
+    "title": "Lead Game Developer (Roblox)", "company": "Driftwood Studios",
+    "location": "United Kingdom", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 75000, "max": 90000, "currency": "GBP", "period": "year", "text": "£75K/yr - £90K/yr" },
+    "postedAt": "2026-11-10T09:00:00.000Z", "applicants": 54, "easyApply": true, "reposted": false,
+    "description": "Lead Roblox developer. Lua, Luau, Roblox Studio, live ops, team leadership.",
+    "status": "rejected", "appliedAt": "2026-11-10T16:00:00.000Z", "appliedVia": "easy-apply",
+    "history": [
+      { "at": "2026-11-10T16:00:00.000Z", "status": "applied", "note": "" },
+      { "at": "2026-11-20T09:00:00.000Z", "status": "rejected", "note": "Went with an internal candidate" }
+    ]
+  },
+  {
+    "id": "li:4100000011", "source": "linkedin", "sourceId": "4100000011",
+    "url": "https://www.linkedin.com/jobs/view/4100000011/",
+    "title": "Senior .NET Developer", "company": "Kestrel Analytics",
+    "location": "Manchester, England, United Kingdom", "workplace": "onsite", "employmentType": "full-time",
+    "salary": { "min": 65000, "max": 75000, "currency": "GBP", "period": "year", "text": "£65K/yr - £75K/yr" },
+    "postedAt": "2026-11-05T09:00:00.000Z", "applicants": 180, "easyApply": true, "reposted": false,
+    "description": "Senior .NET developer, C#, ASP.NET Core, Azure, SQL Server. Office based in Manchester. SC clearance required.",
+    "status": "new"
+  },
+  {
+    "id": "li:4100000012", "source": "linkedin", "sourceId": "4100000012",
+    "url": "https://www.linkedin.com/jobs/view/4100000012/",
+    "title": "Senior Software Engineer, Learning Platform", "company": "Mosaic Learning",
+    "location": "United Kingdom", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 85000, "max": 100000, "currency": "GBP", "period": "year", "text": "£85K/yr - £100K/yr" },
+    "postedAt": "2026-10-28T09:00:00.000Z", "applicants": 95, "easyApply": false, "reposted": false,
+    "description": "Senior engineer on our learning platform. TypeScript, React, Node.js, AWS, Unity WebGL for interactive lessons.",
+    "status": "ghosted", "appliedAt": "2026-10-29T09:00:00.000Z", "appliedVia": "external"
+  },
+  {
+    "id": "li:4100000013", "source": "linkedin", "sourceId": "4100000013",
+    "url": "https://www.linkedin.com/jobs/view/4100000013/",
+    "title": "Head of Engineering", "company": "Fernway",
+    "location": "Manchester, England, United Kingdom", "workplace": "hybrid", "employmentType": "full-time",
+    "salary": { "min": 130000, "max": 150000, "currency": "GBP", "period": "year", "text": "£130K/yr - £150K/yr" },
+    "postedAt": "2026-11-19T09:00:00.000Z", "applicants": 66, "easyApply": false, "reposted": false,
+    "description": "Head of Engineering for a 15 person team. TypeScript, Node.js, React Native, GCP. Hands-on leadership, hiring, roadmap. 2 days in Manchester.",
+    "status": "screening", "appliedAt": "2026-11-20T09:00:00.000Z", "appliedVia": "external",
+    "history": [
+      { "at": "2026-11-20T09:00:00.000Z", "status": "applied", "note": "" },
+      { "at": "2026-11-23T10:00:00.000Z", "status": "screening", "note": "Talent partner emailed" }
+    ]
+  },
+  {
+    "id": "li:4100000014", "source": "linkedin", "sourceId": "4100000014",
+    "url": "https://www.linkedin.com/jobs/view/4100000014/",
+    "title": "Senior Frontend Engineer (Three.js)", "company": "Stackwise",
+    "location": "United States", "workplace": "remote", "employmentType": "full-time",
+    "salary": { "min": 160000, "max": 190000, "currency": "USD", "period": "year", "text": "$160K/yr - $190K/yr" },
+    "postedAt": "2026-11-23T09:00:00.000Z", "applicants": 120, "easyApply": true, "reposted": false,
+    "description": "Senior Frontend Engineer, Three.js, React, TypeScript. Remote, must be based in the US and work Eastern time hours.",
+    "status": "new"
+  }
+]

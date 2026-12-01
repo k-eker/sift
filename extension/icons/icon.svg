@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <title>Sift</title>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6df6"/>
+      <stop offset="0.55" stop-color="#3b4fd8"/>
+      <stop offset="1" stop-color="#4a35c4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.12" r="0.7">
+      <stop offset="0" stop-color="#5fd0ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dusk" cx="0.92" cy="0.96" r="0.62">
+      <stop offset="0" stop-color="#8a5cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8a5cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#base)"/>
+  <rect width="32" height="32" rx="8" fill="url(#dusk)"/>
+  <rect width="32" height="32" rx="8" fill="url(#glow)"/>
+  <!-- Sift: a funnel of two bars and the one role that makes it through -->
+  <path d="M7.5 10.5h17M11 16.5h10" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <circle cx="16" cy="22.6" r="2.3" fill="#fff"/>
+</svg>

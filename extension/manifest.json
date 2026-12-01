@@ -1,0 +1,110 @@
+{
+  "manifest_version": 3,
+  "name": "Sift",
+  "version": "0.1.0",
+  "description": "Apply once. Aim higher. Tracks every application so you never apply twice, and ranks roles by pay, fit, location, level and odds.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Sift",
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "ui/dashboard.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*"
+      ],
+      "js": [
+        "lib/ns.js",
+        "lib/text.js",
+        "lib/profile.js",
+        "lib/salary.js",
+        "lib/places.js",
+        "lib/score.js",
+        "lib/store.js",
+        "ui/common.js",
+        "ui/overlay.js",
+        "content/linkedin.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*",
+        "https://job-boards.greenhouse.io/*",
+        "https://job-boards.eu.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.eu.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://apply.workable.com/*",
+        "https://jobs.smartrecruiters.com/*",
+        "https://*.myworkdayjobs.com/*",
+        "https://*.teamtailor.com/*",
+        "https://*.recruitee.com/*",
+        "https://*.bamboohr.com/*",
+        "https://*.pinpointhq.com/*",
+        "https://*.jobs.personio.com/*",
+        "https://*.jobs.personio.de/*",
+        "https://*.breezy.hr/*",
+        "https://*.icims.com/*",
+        "https://jobs.jobvite.com/*"
+      ],
+      "js": [
+        "lib/ns.js",
+        "lib/text.js",
+        "lib/profile.js",
+        "lib/salary.js",
+        "lib/places.js",
+        "lib/score.js",
+        "lib/store.js",
+        "content/ats.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/tokens.css",
+        "ui/components.css",
+        "ui/overlay.css",
+        "ui/fonts/*",
+        "icons/*"
+      ],
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sift</title>
+<link rel="icon" href="../icons/icon32.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="#today" aria-label="Sift, today"><span id="brand-mark"></span><span class="brand-name">Sift</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today" data-view="today"><span data-icon="sun"></span>Today</a>
+      <a href="#roles" data-view="roles"><span data-icon="list"></span>Roles</a>
+      <a href="#pipeline" data-view="pipeline"><span data-icon="columns"></span>Pipeline</a>
+      <a href="#settings" data-view="settings"><span data-icon="sliders"></span>Settings</a>
+    </nav>
+    <div class="top-search">
+      <span data-icon="search"></span>
+      <label class="sr-only" for="q">Search roles</label>
+      <input id="q" type="search" placeholder="Search roles, companies, notes" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <button class="btn primary" id="add-btn" type="button"><span data-icon="plus"></span>Add a job</button>
+  </header>
+  <main id="view" class="view" tabindex="-1"></main>
+  <aside id="drawer" class="drawer" aria-label="Job details" hidden></aside>
+  <dialog id="add-dialog" class="modal" aria-labelledby="add-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../lib/ns.js"></script>
+  <script src="../lib/text.js"></script>
+  <script src="../lib/profile.js"></script>
+  <script src="../lib/salary.js"></script>
+  <script src="../lib/places.js"></script>
+  <script src="../lib/score.js"></script>
+  <script src="../lib/store.js"></script>
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

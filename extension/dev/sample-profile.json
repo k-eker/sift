@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "currency": "GBP",
+  "salary": { "floor": 75000, "target": 100000, "dayRateFloor": 500 },
+  "weeklyTarget": 10,
+  "followUpDays": 7,
+  "ghostAfterDays": 30,
+  "locations": {
+    "remote": true,
+    "home": "Leeds",
+    "nearMiles": 15,
+    "halfMiles": 90,
+    "farMiles": 100,
+    "onsiteMaxMiles": 35,
+    "maxOfficeDays": 3,
+    "onsite": false
+  },
+  "weights": { "pay": 35, "fit": 30, "location": 15, "level": 10, "odds": 10 },
+  "levels": { "head": 90, "principal": 100, "staff": 100, "lead": 100, "senior": 85, "manager": 70, "mid": 45, "junior": 0 },
+  "skills": [
+    { "name": "TypeScript", "weight": 3, "terms": ["typescript", "=TS"] },
+    { "name": "React", "weight": 3, "terms": ["=React", "react.js", "reactjs", "next.js", "nextjs"] },
+    { "name": "Node.js", "weight": 3, "terms": ["node.js", "nodejs", "node js", "nestjs", "express.js", "=Node"] },
+    { "name": "Three.js / WebGL", "weight": 3, "terms": ["three.js", "threejs", "webgl", "webgpu", "react three fiber", "r3f"] },
+    { "name": "AWS", "weight": 2, "terms": ["aws", "amazon web services", "lambda", "dynamodb", "ec2", "s3"] },
+    { "name": "Real-time 3D", "weight": 2, "terms": ["real-time 3d", "realtime 3d", "real time 3d", "3d rendering", "real-time rendering"] },
+    { "name": "Full stack", "weight": 2, "terms": ["full stack", "full-stack", "fullstack"] },
+    { "name": "Leadership", "weight": 2, "terms": ["tech lead", "team lead", "technical lead", "leadership", "mentor", "mentoring", "stakeholder", "stakeholders"] },
+    { "name": "C#", "weight": 1, "terms": ["c#", "csharp", "c sharp"] },
+    { "name": "SQL", "weight": 1, "terms": ["sql", "mysql", "postgres", "postgresql", "sqlite"] },
+    { "name": "GraphQL", "weight": 1, "terms": ["graphql", "apollo"] },
+    { "name": "Docker", "weight": 1, "terms": ["docker", "containers", "containerised", "containerized"] },
+    { "name": "CI/CD", "weight": 1, "terms": ["ci/cd", "cicd", "github actions", "gitlab ci", "continuous integration"] }
+  ],
+  "gaps": [
+    { "name": "Python", "terms": ["python", "django", "fastapi", "flask"] },
+    { "name": "Java", "terms": ["java", "spring boot", "=Spring"] },
+    { "name": "Go", "terms": ["golang", "=Go,", "=Go)", "=Go/", "=Go and", "=(Go"] },
+    { "name": "Kubernetes", "terms": ["kubernetes", "k8s", "eks", "gke"] },
+    { "name": "Angular", "terms": ["angular", "angularjs"] },
+    { "name": "Ruby", "terms": ["ruby", "rails", "ruby on rails"] }
+  ],
+  "titleBoost": ["full stack", "full-stack", "fullstack", "typescript", "3d", "webgl", "three.js", "real-time"]
+}
