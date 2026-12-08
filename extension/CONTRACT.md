@@ -86,6 +86,8 @@ setStatus(id, status, note?) → Job   // appends history, sets appliedAt on fir
 update(id, patch)        → Job   // notes, followUpAt, salary override, etc.
 remove(id)
 getProfile() / saveProfile(profile)   // rescoring all jobs on save
+getExperience() → { savedAt, entries: [{ title, company, dates, city, description }] } | null
+saveExperience(entries) → same    // Easy Apply experience preset (key "experience"), in export/import too
 stats()                  → { total, applied, recentApplied (90 days), thisWeek,
                              responseRate (over the last 90 days), followUpsDue, byStatus: {status: n},
                              perWeek: [{ weekStart: ISO, applied: n }] (last 8 weeks) }
@@ -113,6 +115,8 @@ JT.ui.applyGuard(job, score, actions?)      → HTMLElement | null   (actions: s
 JT.ui.applyConfirm(job, score)              → Promise<boolean>     (Apply-click gate, "Apply anyway" = true)
    // shown next to the Apply / Easy Apply button when sameRole or similar is set:
    // "You applied to this role on 12 Nov" — must be impossible to miss
+JT.ui.presetBar({ count, savedAt, busy, message }, { fill(), save() }) → HTMLElement (+ .update(state))
+   // shown on the Work experience page of Easy Apply (content/easyapply.js)
 JT.ui.importBar({ found, imported, running }, actions) → HTMLElement
    // shown on LinkedIn "My jobs → Applied"; actions = { start(), stop() }
 ```

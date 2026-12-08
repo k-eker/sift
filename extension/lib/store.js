@@ -1,5 +1,5 @@
 // Storage. One key per job ("job:<id>") so tabs writing at the same time don't clobber
-// each other, plus "profile". Falls back to localStorage outside the extension (previews).
+// each other, plus "profile" and "experience" (the Easy Apply preset). Falls back to localStorage outside the extension (previews).
 (function (g) {
   const JT = g.JT;
   const T = JT.text;
@@ -92,6 +92,31 @@
     return profileCache;
   };
   ST.onChange((keys) => { if (keys.includes('profile')) profileCache = null; });
+
+  // Easy Apply experience preset: { savedAt, entries: [{ title, company, dates, city, description }] }.
+  // Filled from an Easy Apply form ("Save as preset") or a backup file, used by content/easyapply.js.
+  const cleanEntry = (e) => ({
+    title: T.clean(e.title || ''),
+    company: T.clean(e.company || ''),
+    dates: T.clean(e.dates || ''),
+    city: T.clean(e.city || ''),
+    description: String(e.description || '').replace(/\r\n?/g, '\n').trim().slice(0, 2000),
+  });
+  ST.getExperience = async () => {
+    await ready;
+    const { experience } = await backend.get('experience');
+    return experience && Array.isArray(experience.entries) && experience.entries.length ? experience : null;
+  };
+  ST.saveExperience = async (entries) => {
+    const rows = (entries || []).map(cleanEntry).filter((e) => e.title && e.company);
+    if (!rows.length) {
+      await backend.remove(['experience']);
+      return null;
+    }
+    const experience = { savedAt: JT.now(), entries: rows };
+    await backend.set({ experience });
+    return experience;
+  };
 
   const baseScore = (job, profile, all) => {
     const s = JT.score.compute(job, profile, all);
@@ -306,6 +331,7 @@
     version: JT.version,
     exportedAt: JT.now(),
     profile: (await backend.get('profile')).profile || null,
+    experience: (await ST.getExperience()) || undefined,
     jobs: Object.values(await ST.getAll()),
   });
 
@@ -320,6 +346,7 @@
       await backend.set({ profile: data.profile });
       profileCache = null;
     }
+    if (data.experience && Array.isArray(data.experience.entries)) await ST.saveExperience(data.experience.entries);
     const profile = await ST.getProfile();
     const obj = {};
     for (const r of rows) {

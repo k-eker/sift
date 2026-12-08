@@ -22,6 +22,7 @@ the best-paid, best-fitting roles get your time first.
 | You scroll a LinkedIn job list | adds a score badge to every card, with "Applied" or "Applied at this company" where it applies |
 | You open a job | reads the title, company, pay, workplace, applicants and description, then shows the score, flags, matched skills and gaps above the description |
 | You click Apply on a role you've already applied to, or a repost of it | holds the click and asks first. "Don't apply" is the default |
+| You reach the Work experience page of Easy Apply | shows your experience preset. **Fill from preset** rewrites each entry's description (and city) from it and removes undated or repeated entries, for that application only. **Save as preset** keeps the entries as they are on the page |
 | You submit Easy Apply | records the application and sets a follow-up date a week later |
 | You apply on the company's own site (Greenhouse, Lever, Ashby, Workable, Workday, Teamtailor and more) | the thank-you page marks the job as applied |
 | You open a company's careers site | warns if you've already applied there |

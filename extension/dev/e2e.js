@@ -28,6 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const u = new URL(route.request().url());
     if (u.pathname === '/__fixture/app.js') return route.fulfill({ path: path.join(FIX, 'app.js'), contentType: 'text/javascript' });
     if (u.pathname === '/__fixture/sdui.js') return route.fulfill({ path: path.join(FIX, 'sdui.js'), contentType: 'text/javascript' });
+    if (u.pathname.startsWith('/jobs/easy-apply-test/')) return route.fulfill({ path: path.join(FIX, 'easy-apply.html'), contentType: 'text/html' });
     if (u.pathname.startsWith('/jobs/search-results/')) return route.fulfill({ path: path.join(FIX, 'linkedin-sdui.html'), contentType: 'text/html' });
     if (u.pathname.startsWith('/jobs/')) return route.fulfill({ path: path.join(FIX, 'linkedin-search.html'), contentType: 'text/html' });
     return route.fulfill({ status: 204, body: '' });
@@ -167,6 +168,43 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   pl = await place();
   ok(pl.panels === 1, `new layout: still one panel after switching jobs (${pl.panels})`);
   await sd.close();
+
+  // Easy Apply experience preset: bar on the Work experience page, fill from the preset, save the page.
+  const ea = await ctx.newPage();
+  ea.on('pageerror', (e) => errors.push(`[easy-apply] ${e.message}`));
+  await ea.goto('https://www.linkedin.com/jobs/easy-apply-test/');
+  await sleep(1500);
+  const barText = async () => ea.evaluate(() => document.querySelector('[data-jt="preset"]')?.shadowRoot?.textContent || '');
+  ok(/No experience preset yet/.test(await barText()), 'easy apply: preset bar offers to save when there is none');
+  const preset = [
+    { title: 'Lead Engineer', company: 'Northwind Labs', dates: '3/2024 - Present', city: 'Leeds', description: '• Led teams of up to 4 engineers.\n• Owned the technical design of each project.' },
+    { title: 'Senior Engineer', company: 'Northwind Labs', dates: '12/2022 - 3/2024', city: 'Leeds', description: '• Built real-time apps in Unity.\nPromoted to Lead.' },
+    { title: 'Game Developer', company: 'Contoso', dates: '3/2021 - 12/2021', city: 'Bristol', description: 'Built mobile games.' },
+    { title: 'Junior Developer', company: 'Fabrikam', dates: '2/2020 - 3/2021', city: 'Manchester, United Kingdom', description: '• Built the reporting module.\n• Built the sync service.' },
+    { title: 'Intern', company: 'Fabrikam', dates: '6/2019 - 9/2019', city: '', description: 'Summer internship.' },
+  ];
+  await sw.evaluate(async (rows) => { await JT.store.saveExperience(rows); }, preset);
+  await sleep(600);
+  ok(/preset · 5 jobs/.test(await barText()), `easy apply: bar picks up the saved preset (${(await barText()).slice(0, 60)})`);
+  await ea.click('[data-jt="preset"] >> text=Fill from preset');
+  await ea.waitForFunction(() => /Check the page|Stopped/.test(document.querySelector('[data-jt="preset"]')?.shadowRoot?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+  const after = await ea.evaluate(() => window.entries.map((e) => ({ title: e.title, company: e.company, city: e.city, desc: e.desc })));
+  const msg = await barText();
+  ok(after.length === 5, `easy apply: undated duplicate and undated unknown entry removed (${after.length} left)`);
+  ok(after[0].desc === preset[0].description && after[1].desc === preset[1].description && after[3].desc === preset[3].description, 'easy apply: descriptions rewritten from the preset, line breaks kept');
+  ok(after[3].city === 'Manchester, United Kingdom', `easy apply: city updated (${after[3].city})`);
+  ok(after.some((e) => e.title === 'Freelance Developer'), 'easy apply: dated entry not in the preset left alone');
+  ok(/3 updated/.test(msg) && /2 removed/.test(msg) && /1 already right/.test(msg) && /Intern at Fabrikam/.test(msg) && /Freelance Developer/.test(msg), `easy apply: summary (${msg.replace(/^.*?jobs/, '').slice(0, 220)})`);
+  await ea.evaluate(() => scrollTo(0, 0));
+  await ea.screenshot({ path: path.join(SHOTS, '8-easy-apply-preset.png') });
+  await ea.click('[data-jt="preset"] >> text=Save these instead');
+  await sleep(600);
+  const saved = await sw.evaluate(async () => JT.store.getExperience());
+  ok(saved && saved.entries.length === 5 && saved.entries[4].title === 'Freelance Developer' && saved.entries[0].dates === '3/2024 - Present'
+    && saved.entries[1].description === preset[1].description, `easy apply: "Save" stores the page as the preset (${saved?.entries.map((e) => e.dates).join(', ')})`);
+  const exported = await sw.evaluate(async () => (await JT.store.exportData()).experience);
+  ok(exported && exported.entries.length === 5, 'easy apply: preset included in the backup export');
+  await ea.close();
 
   // Popup and dashboard pages load without errors.
   for (const p of ['ui/popup.html', 'ui/dashboard.html']) {

@@ -491,6 +491,44 @@
     });
   };
 
+  // ---------------------------------------------------------------- Easy Apply preset bar
+  // Sits on the Work experience page of an Easy Apply form.
+  // state = { count, savedAt, busy, message }; actions = { fill(), save() }
+  UI.presetBar = (state = {}, actions = {}) => {
+    let inner;
+    const render = (st) => {
+      const count = st.count || 0;
+      const busy = !!st.busy;
+      const saved = st.savedAt ? new Date(st.savedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '';
+      const title = count ? `Your experience preset · ${count} job${count === 1 ? '' : 's'}` : 'No experience preset yet';
+      const sub = st.message || (count
+        ? `Saved ${saved}. Fill rewrites these entries from it and drops undated duplicates. Only this application changes.`
+        : 'Fix these entries once, then save them. Next time one click fills them in.');
+      return h(
+        'div',
+        { class: 'ib' + (busy ? ' is-running' : ''), role: 'region', 'aria-label': 'Sift experience preset' },
+        h('span', { class: 'ib-mark' }, K.mark(22)),
+        h('div', { class: 'ib-text' }, h('span', null, h('strong', null, title), h('span', { class: 'ib-sub' }, sub))),
+        count
+          ? h('button', { class: 'btn s primary', type: 'button', disabled: busy, onclick: stopClick(() => !busy && actions.fill && actions.fill()) }, K.icon('note', 14), busy ? 'Filling…' : 'Fill from preset')
+          : null,
+        h('button', { class: 'btn s' + (count ? '' : ' primary'), type: 'button', disabled: busy, onclick: stopClick(() => !busy && actions.save && actions.save()) }, K.icon('bookmark', 14), count ? 'Save these instead' : 'Save as preset')
+      );
+    };
+    let rootRef;
+    const host = mount('preset', (root) => {
+      rootRef = root;
+      inner = render(state);
+      return inner;
+    });
+    host.update = (st) => {
+      const next = render(st || {});
+      rootRef.replaceChild(next, inner);
+      inner = next;
+    };
+    return host;
+  };
+
   // ---------------------------------------------------------------- import bar
   UI.importBar = (state = {}, actions = {}) => {
     let inner;

@@ -61,6 +61,22 @@
     return m ? +m[2].replace(/,/g, '') : null;
   };
   const APPLIED_RE = /\bApplied\s+(?:on\s+)?((?:\d+|a|an)\s+\w+\s+ago|\d+\s*(?:s|m|h|d|w|mo|y)\s+ago)/i;
+  // Newer top card: "Application status / Application submitted / now" (or "2 days ago").
+  const SUBMITTED_RE = /\bApplication submitted\b[\s·]*((?:\d+|a|an)\s+\w+\s+ago|\d+\s*(?:s|m|h|d|w|mo|y)\s+ago|just now|now)?/i;
+  const appliedIn = (text) => {
+    const m = String(text || '').match(APPLIED_RE);
+    if (m) return m;
+    const s = String(text || '').match(SUBMITTED_RE);
+    return s ? [s[0], s[1] && !/now/i.test(s[1]) ? s[1] : ''] : null;
+  };
+  // The Easy Apply modal: a dialog on the classic layout, a plain block headed "Apply to <company>" on the newer one.
+  const inEasyApply = (el) => {
+    if (el.closest('[role="dialog"], .jobs-easy-apply-modal, .artdeco-modal')) return true;
+    for (let m = el.parentElement, i = 0; m && i < 25; m = m.parentElement, i++) {
+      if ([...m.querySelectorAll('h1,h2,h3')].some((x) => /^apply to\b/i.test(T.clean(x.textContent)))) return true;
+    }
+    return false;
+  };
 
   // ---------- job list cards ----------
   const DETAIL_SELS = ['.jobs-search__job-details--container', '.jobs-search__job-details', '.job-view-layout', '.jobs-details', '.scaffold-layout__detail'];
@@ -192,7 +208,7 @@
     const applyBtn = $$('button, a', top).find((b) => !isOurs(b) && (/^(easy apply|apply)$/i.test(T.clean(b.innerText)) || /^(easy apply|apply)\b/i.test(b.getAttribute('aria-label') || '')));
     const salLine = pills.find((l) => /\d\s*[kK]?\s*(GBP|USD|EUR)\b|[£$€]\s?\d/.test(l));
     const description = descEl ? String(descEl.innerText || '').trim() : '';
-    const appliedM = String(top.innerText || '').match(APPLIED_RE) || String(scope.innerText || '').slice(0, 4000).match(APPLIED_RE);
+    const appliedM = appliedIn(top.innerText) || appliedIn(String(scope.innerText || '').slice(0, 4000));
     // Anchors: panel goes right above the "About the job" section, guard right above the Apply row.
     let section = h2;
     while (section.parentElement && !section.parentElement.contains(top)) section = section.parentElement;
@@ -247,7 +263,7 @@
     const headText = `${primary}\n${pills}\n${topText}`;
     const location = (primary.split('·')[0] || '').trim();
     const applyBtn = LI.applyButton(root);
-    const appliedM = String(root.innerText || '').match(APPLIED_RE);
+    const appliedM = appliedIn(root.innerText);
     const salText = (headText.match(/[£$€]\s?\d[\d.,]*\s*[kK]?(?:\/\w+)?(?:\s*[-–]\s*[£$€]?\s?\d[\d.,]*\s*[kK]?(?:\/\w+)?)?/) || [])[0];
     const salary = (salText && JT.salary.parse(salText)) || JT.salary.findInText(description);
     const descBox = descEl?.closest('article, .jobs-box, .jobs-description') || descEl;
@@ -385,7 +401,7 @@
     const label = `${T.clean(btn.innerText)} ${btn.getAttribute('aria-label') || ''}`;
 
     // Easy Apply final step.
-    if (/submit application/i.test(label) && btn.closest('[role="dialog"], .jobs-easy-apply-modal, .artdeco-modal')) {
+    if (/submit application/i.test(label) && inEasyApply(btn)) {
       setTimeout(() => markApplied(`li:${id}`, 'easy-apply', 'Submitted with Easy Apply'), 1500);
       return;
     }

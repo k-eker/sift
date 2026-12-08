@@ -507,8 +507,12 @@ textarea {
 }
 
 /* ---------------------------------------------------------------- import bar */
-:host([data-sift="import"]) {
+:host([data-sift="import"]),
+:host([data-sift="preset"]) {
   margin: 0 0 12px !important;
+}
+.ib > .btn {
+  flex: none;
 }
 .ib {
   display: flex;

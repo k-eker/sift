@@ -53,7 +53,8 @@
         "lib/store.js",
         "ui/common.js",
         "ui/overlay.js",
-        "content/linkedin.js"
+        "content/linkedin.js",
+        "content/easyapply.js"
       ],
       "run_at": "document_idle"
     },

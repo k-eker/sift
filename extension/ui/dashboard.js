@@ -1310,7 +1310,8 @@
       const n = await ST.importData(data, { merge: true });
       file.value = '';
       S.draft = null;
-      toast(`Imported ${plural(n, 'job')}`);
+      const exp = data && data.experience && Array.isArray(data.experience.entries) ? data.experience.entries.length : 0;
+      toast(exp && !n ? `Imported your Easy Apply preset (${plural(exp, 'job')})` : `Imported ${plural(n, 'job')}${exp ? ' and your Easy Apply preset' : ''}`);
     });
     const data = card(
       'Your data',

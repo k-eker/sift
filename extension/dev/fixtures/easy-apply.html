@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lead Engineer | Northwind Labs | LinkedIn</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #1b1f23; color: #e8e8e8; margin: 0; }
+  .modal { width: 760px; margin: 30px auto; background: #22272b; border-radius: 10px; padding: 0 0 16px; }
+  .modal h2 { margin: 0; padding: 16px 20px; border-bottom: 1px solid #444; font-size: 20px; }
+  .content { padding: 16px 20px; }
+  .card { border: 1px solid #444; border-radius: 8px; padding: 14px; margin: 0 0 12px; position: relative; }
+  .card .edit { position: absolute; right: 12px; top: 12px; }
+  .card div { margin: 0 0 6px; white-space: pre-line; }
+  .lab { color: #aaa; font-size: 12px; }
+  textarea { width: 100%; height: 160px; }
+  .confirm { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+  .confirm > div { background: #333; padding: 20px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="modal" data-test-modal>
+  <h2>Apply to Northwind Labs</h2>
+  <div class="content">
+    <div>62 percent complete</div>
+    <h3>Work experience</h3>
+    <div id="list"></div>
+    <button id="add" type="button">Add work experience</button>
+  </div>
+  <div><button type="button">Back</button> <button type="button">Next</button></div>
+</div>
+<script>
+  // Mirrors the newer Easy Apply Work experience page: cards with an "Edit, Work Experience" button,
+  // an inline edit form (textarea + City + Save + Delete experience) and a "Remove from your application?" confirm.
+  window.entries = [
+    { title: 'Lead Engineer', company: 'Northwind Labs', from: '3 / 2024', to: 'Present', city: 'Leeds', desc: 'Led delivery of projects.' },
+    { title: 'Senior Engineer', company: 'Northwind Labs', from: '12 / 2022', to: '3 / 2024', city: 'Leeds', desc: 'Built things in Unity' },
+    { title: 'Game Developer', company: 'Contoso', from: '3 / 2021', to: '12 / 2021', city: 'Bristol', desc: 'Built mobile games.' },
+    { title: 'Junior Developer', company: 'Fabrikam', from: '2 / 2020', to: '3 / 2021', city: 'Manchester', desc: 'Built a booking platform.' },
+    { title: 'Junior Developer', company: 'Fabrikam', from: '', to: '', city: 'Glasgow', desc: 'Older duplicate, no dates.' },
+    { title: 'Unity Developer', company: 'Fabrikam', from: '', to: '', city: '', desc: 'Another undated one.' },
+    { title: 'Freelance Developer', company: 'Self-employed', from: '1 / 2019', to: '1 / 2020', city: '', desc: 'Not in the preset.' },
+  ];
+  let editing = -1;
+  const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, attrs); kids.forEach((k) => e.append(k)); return e; };
+  function field(label, value) { return [el('div', { className: 'lab', textContent: label }), el('div', { textContent: value || 'N/A' })]; }
+  function render() {
+    const list = document.getElementById('list');
+    list.textContent = '';
+    entries.forEach((e, i) => {
+      const card = el('div', { className: 'card' });
+      if (i === editing) {
+        card.append(el('div', { textContent: 'Edit experience' }));
+        card.append(el('label', { htmlFor: 'f-title', textContent: 'Your title*' }), el('input', { id: 'f-title', value: e.title }));
+        card.append(el('label', { htmlFor: 'f-company', textContent: 'Company' }), el('input', { id: 'f-company', value: e.company }));
+        card.append(el('label', { htmlFor: 'f-city', textContent: 'City' }), el('input', { id: 'f-city', value: e.city }));
+        card.append(el('label', { htmlFor: 'f-desc', textContent: 'Description' }), el('textarea', { id: 'f-desc', value: e.desc }));
+        const counter = el('div', { id: 'counter', textContent: `${e.desc.length}/2,000` });
+        card.append(counter);
+        card.querySelector('textarea').addEventListener('input', (ev) => { counter.textContent = `${ev.target.value.length}/2,000`; });
+        const save = el('button', { type: 'button', textContent: 'Save' });
+        save.onclick = () => {
+          e.desc = card.querySelector('#f-desc').value;
+          e.city = card.querySelector('#f-city').value;
+          editing = -1;
+          setTimeout(render, 150);
+        };
+        const del = el('button', { type: 'button', textContent: 'Delete experience' });
+        del.onclick = () => confirmRemove(i);
+        card.append(save, del);
+      } else {
+        const edit = el('button', { type: 'button', className: 'edit', textContent: '✎' });
+        edit.setAttribute('aria-label', 'Edit, Work Experience');
+        edit.onclick = () => { editing = i; setTimeout(render, 150); };
+        card.append(edit);
+        const dates = e.from ? `${e.from}\n - \n${e.to}` : 'N/A';
+        [...field('Your title', e.title), ...field('Company', e.company), ...field('Dates of employment', dates), ...field('City', e.city), ...field('Description', e.desc)].forEach((n) => card.append(n));
+      }
+      list.append(card);
+    });
+  }
+  function confirmRemove(i) {
+    const box = el('div', { className: 'confirm' });
+    const inner = el('div', {}, el('h3', { textContent: 'Remove from your application?' }), el('p', { textContent: 'This will not affect your LinkedIn profile or future applications' }));
+    const rm = el('button', { type: 'button', textContent: 'Remove' });
+    rm.onclick = () => { entries.splice(i, 1); editing = -1; box.remove(); setTimeout(render, 150); };
+    const cancel = el('button', { type: 'button', textContent: 'Cancel' });
+    cancel.onclick = () => box.remove();
+    inner.append(rm, cancel);
+    box.append(inner);
+    document.body.append(box);
+  }
+  render();
+</script>
+</body>
+</html>
